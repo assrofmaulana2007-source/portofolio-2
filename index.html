@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio • Nur Ahmad Maulana</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0b0d;
+      --card:#0f1720;
+      --muted:#9aa3b2;
+      --white:#ffffff;
+      --accent-1:#1e90ff; /* biru */
+      --accent-2:#8a2be2; /* ungu */
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.06);
+      --radius:18px;
+      --transition: all .35s cubic-bezier(.2,.9,.2,1);
+      --max-width:1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(30,144,255,0.06), transparent 8%),
+        radial-gradient(1000px 500px at 90% 90%, rgba(138,43,226,0.04), transparent 8%),
+        var(--bg);
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:30px 24px}
+
+    /* Header */
+    header{
+      position:sticky;top:12px;z-index:40;
+      backdrop-filter: blur(6px);
+      display:flex;align-items:center;justify-content:space-between;
+      gap:18px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:14px;
+      background:linear-gradient(90deg,var(--glass),transparent);
+      padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 6px 30px rgba(0,0,0,0.5);
+    }
+    .logo-dot{
+      width:46px;height:46px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;font-weight:800;
+      color:#fff;box-shadow:0 8px 30px rgba(30,144,255,0.12);
+      font-size:18px;
+    }
+    .brand h1{font-size:1.05rem;margin:0;letter-spacing:0.6px}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:500}
+    nav a:hover{color:var(--white);text-decoration:underline}
+
+    /* HERO */
+    .hero{
+      display:grid;grid-template-columns:1fr 380px;gap:36px;align-items:center;
+      padding:46px;border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    }
+
+    .intro h2{
+      font-size:2.4rem;margin:0 0 10px 0;line-height:1.05;
+      background: linear-gradient(90deg,var(--white),rgba(255,255,255,0.75));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .intro .subtitle{color:var(--muted);margin-bottom:18px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap}
+    .badge{
+      background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      padding:8px 12px;border-radius:12px;font-weight:600;font-size:.95rem;color:var(--muted);
+      border:1px solid rgba(255,255,255,0.03)
+    }
+
+    .cta{margin-top:22px;display:flex;gap:12px;align-items:center}
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent-1),var(--accent-2));
+      padding:12px 20px;border-radius:14px;color:var(--white);text-decoration:none;font-weight:700;
+      box-shadow:0 12px 40px rgba(30,144,255,0.12);transition:var(--transition)
+    }
+    .btn-primary:hover{transform:translateY(-4px);filter:brightness(1.02)}
+    .btn-ghost{
+      padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);background:transparent;text-decoration:none;font-weight:600;
+      transition:var(--transition)
+    }
+    .btn-ghost:hover{color:var(--white);transform:translateY(-3px);border-color:rgba(30,144,255,0.18)}
+
+    /* Photo card */
+    .photo-card{
+      display:flex;justify-content:center;align-items:center;padding:18px;border-radius:14px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .photo{
+      width:260px;height:260px;border-radius:50%;overflow:hidden;
+      border:6px solid rgba(255,255,255,0.06);position:relative;
+      box-shadow: 0 18px 60px rgba(0,0,0,0.6);
+      transition:transform .6s cubic-bezier(.2,.9,.2,1);
+    }
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo::after{
+      content:"";position:absolute;inset:0;border-radius:50%;
+      background:linear-gradient(135deg, rgba(30,144,255,0.12), rgba(138,43,226,0.08));
+      mix-blend-mode:screen;pointer-events:none;opacity:0;transition:opacity .5s;
+    }
+    .photo:hover{transform:translateY(-8px) rotate(-1deg)}
+    .photo:hover::after{opacity:1}
+
+    /* Grid sections */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);
+      transition:var(--transition);overflow:hidden;
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+
+    .card h3{margin:0 0 8px 0;color:var(--accent-1)}
+    .card p{color:var(--muted);margin:0;font-size:0.98rem}
+
+    /* portfolio tiles */
+    .portfolio{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px;
+    }
+    .tile{
+      border-radius:12px;overflow:hidden;position:relative;
+      min-height:160px;background:linear-gradient(180deg,rgba(0,0,0,0.25),rgba(0,0,0,0.35));
+      display:flex;align-items:flex-end;padding:16px;color:var(--white);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .tile .tt{font-weight:700}
+    .tile .sub{font-size:0.9rem;color:rgba(255,255,255,0.85)}
+
+    /* skills */
+    .skills{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .skill-pill{
+      padding:10px 14px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);color:var(--muted);font-weight:600
+    }
+
+    /* contact */
+    .contact-wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:14px}
+    .contact-card{flex:1;min-width:260px;padding:18px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,0.03)}
+    .contact-card a{color:var(--accent-1);font-weight:700;text-decoration:none}
+
+    /* whatsapp floating */
+    .whats{
+      position:fixed;right:20px;bottom:20px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));
+      width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      box-shadow:0 18px 40px rgba(30,144,255,0.18);z-index:60;transition:transform .25s;
+    }
+    .whats:hover{transform:translateY(-6px)}
+
+    footer{margin-top:36px;color:var(--muted);font-size:.92rem;text-align:center;padding:26px 0}
+
+    /* reveal animation (hidden -> visible) */
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; text-align:center}
+      .photo-card{order:-1}
+      .grid-2{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-dot">NM</div>
+        <div>
+          <h1>Nur Ahmad Maulana</h1>
+          <div style="font-size:.82rem;color:var(--muted);margin-top:4px">Teknik Komputer & Jaringan • Desainer (Canva)</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">Tentang</a>
+        <a href="#skills">Keahlian</a>
+        <a href="#portfolio">Portofolio</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero reveal" id="home">
+      <div class="intro">
+        <h2>Halo — Saya <span style="color:var(--accent-2)">Nur Ahmad Maulana</span></h2>
+        <div class="subtitle">Pelajar SMK TKJ • Spesialis instalasi jaringan WiFi • Desain visual menggunakan <strong>Canva</strong> (Adobe sesekali)</div>
+
+        <div class="badges">
+          <div class="badge">Instalasi WiFi</div>
+          <div class="badge">Desain Canva</div>
+          <div class="badge">Problem Solving</div>
+          <div class="badge">Kolaborasi Tim</div>
+        </div>
+
+        <div class="cta">
+          <a class="btn-primary" href="#contact">Hubungi Saya</a>
+          <a class="btn-ghost" href="#portfolio">Lihat Karya</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:.95rem">
+          Siap bekerja sama untuk tugas sekolah, proyek kecil, atau freelance sederhana.
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo" title="Foto Nur Ahmad Maulana">
+          <!-- pastikan nama file foto sesuai di folder yang sama -->
+          <img src="3b06ad9f-6f14-442c-8c7c-bba497b09a97.png" alt="Foto Nur Ahmad Maulana">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-column cards -->
+    <div class="grid-2 reveal">
+      <div class="card">
+        <h3>Tentang Saya</h3>
+        <p>Saya peserta didik SMK jurusan Teknik Komputer & Jaringan. Berpengalaman melakukan instalasi WiFi, konfigurasi dasar jaringan, dan pembuatan desain visual menggunakan Canva. Saya disiplin, komunikatif, dan senang berkolaborasi.</p>
+      </div>
+      <div class="card">
+        <h3>Layanan</h3>
+        <p>- Instalasi & optimasi jaringan WiFi (rumah / UKM kecil)<br>- Desain poster & banner (Canva)<br>- Bantuan tugas & laporan teknis</p>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <section id="skills" class="reveal">
+      <h3 style="margin:0 0 8px 0">Keahlian Utama</h3>
+      <div style="color:var(--muted);margin-bottom:12px">Hard skill & soft skill yang sering saya gunakan</div>
+      <div class="skills">
+        <div class="skill-pill">Instalasi WiFi</div>
+        <div class="skill-pill">Konfigurasi Router</div>
+        <div class="skill-pill">Canva (Desain Cepat)</div>
+        <div class="skill-pill">Adobe (Sebagian)</div>
+        <div class="skill-pill">Komunikasi</div>
+        <div class="skill-pill">Kerja Tim</div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="reveal">
+      <h3 style="margin:0 0 8px 0">Portofolio & Latihan</h3>
+      <div style="color:var(--muted);margin-bottom:12px">Contoh latihan & template desain yang bisa saya presentasikan</div>
+
+      <div class="portfolio">
+        <div class="tile" style="background-image:linear-gradient(180deg, rgba(30,144,255,0.12), rgba(138,43,226,0.06));">
+          <div>
+            <div class="tt">Desain Poster Sekolah</div>
+            <div class="sub">Latihan membuat poster promosi kegiatan menggunakan Canva</div>
+          </div>
+        </div>
+
+        <div class="tile" style="background-image:linear-gradient(180deg, rgba(138,43,226,0.12), rgba(30,144,255,0.04));">
+          <div>
+            <div class="tt">Diagram Jaringan</div>
+            <div class="sub">Skema topologi jaringan hasil latihan materi TKJ</div>
+          </div>
+        </div>
+
+        <div class="tile" style="background-image:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.35));">
+          <div>
+            <div class="tt">Template Media Sosial</div>
+            <div class="sub">Mockup konten promosi UMKM (Canva)</div>
+          </div>
+        </div>
+
+        <div class="tile" style="background-image:linear-gradient(180deg, rgba(30,144,255,0.06), rgba(138,43,226,0.02));">
+          <div>
+            <div class="tt">Latihan Visual</div>
+            <div class="sub">Eksperimen warna & tipografi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <h3 style="margin:0 0 8px 0">Kontak</h3>
+      <div style="color:var(--muted);margin-bottom:16px">Ingin kerja sama atau tanya-tanya? Pilih cara mudah di bawah.</div>
+
+      <div class="contact-wrap">
+        <div class="contact-card">
+          <strong>Email</strong><br>
+          <a href="mailto:your.email@example.com" id="emailLink">your.email@example.com</a>
+        </div>
+
+        <div class="contact-card">
+          <strong>WhatsApp</strong><br>
+          <a href="https://wa.me/62881027942946" target="_blank" id="waLink">Chat via WhatsApp</a>
+          <div style="margin-top:10px;color:var(--muted)">Ganti nomor di kode (href) dengan nomor kamu. Format: countrycode + nomor (contoh: 62812...)</div>
+        </div>
+
+        <div class="contact-card">
+          <strong>Unduh CV</strong><br>
+          <a id="cvLink" href="#" download="CV-NurAhmadMaulana.pdf" style="color:var(--accent-2)">Download CV (placeholder)</a>
+          <div style="margin-top:10px;color:var(--muted)">Untuk mengaktifkan unduh, letakkan file CV di folder yang sama dan ubah href jadi nama file PDF-nya.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 • Nur Ahmad Maulana — Dibuat dengan semangat & kreativitas ✨
+    </footer>
+  </div>
+
+  <!-- WhatsApp floating -->
+  <a class="whats" href="https://wa.me/62881027942946" target="_blank" title="Chat via WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path d="M20.52 3.48A11.95 11.95 0 0012 1C6 1 1.5 5.5 1.5 11.5c0 2.06.6 3.96 1.64 5.62L1 23l6.03-1.58A11.94 11.94 0 0012 22c6 0 10.5-4.5 10.5-10.5 0-3-1.19-5.8-3.98-7.02z" fill="white" opacity=".06"/>
+      <path d="M17.54 14.35c-.27-.14-1.6-.79-1.85-.88-.25-.09-.44-.14-.63.14-.19.27-.75.88-.92 1.06-.17.19-.34.21-.62.07-.27-.13-1.14-.42-2.17-1.34-.8-.71-1.34-1.6-1.5-1.87-.16-.27-.02-.41.12-.55.12-.12.27-.34.41-.51.14-.17.18-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.63-1.52-.86-2.08-.22-.54-.45-.46-.63-.47-.16-.01-.35-.01-.54-.01-.19 0-.49.07-.75.35-.26.27-1 1-1 2.44 0 1.45 1.02 2.86 1.16 3.05.14.19 2.02 3.2 4.9 4.36 1.25.52 1.66.59 2.25.48.35-.07 1.6-.65 1.83-1.28.23-.63.23-1.16.16-1.28-.07-.12-.26-.19-.53-.33z" fill="white"/>
+    </svg>
+  </a>
+
+  <script>
+    // Reveal on scroll with IntersectionObserver
+    const obsOptions = { threshold: 0.15 };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('show');
+          observer.unobserve(e.target);
+        }
+      });
+    }, obsOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Small UX: smooth nav scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // Helpful note: if image fails, show fallback border
+    const img = document.querySelector('.photo img');
+    img.addEventListener('error', ()=> {
+      img.style.display='none';
+      const box = document.querySelector('.photo');
+      box.style.background = 'linear-gradient(90deg,var(--accent-1),var(--accent-2))';
+      box.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;font-weight:700;color:#fff">Nur<br>Ahmad</div>';
+    });
+  </script>
+</body>
+</html>
